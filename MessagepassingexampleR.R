@@ -54,7 +54,10 @@
 # Functions in R #
 ##################
 
-library(matlab) # Used for imagesc() 
+# imagesc() from the matlab package is called as matlab::imagesc() below.
+# Note: library(matlab) is not used, since it masks base R functions such as
+# sum(), find(), fix() and reshape() for the whole R session
+# (e.g. sum(matrix) then returns column sums instead of the total).
 
 # Either use pracma package for gradient() or Matlab replication
 # of gradient(f) for 1 dimensional numerical gradient.
@@ -157,7 +160,7 @@ for (Ni in 1:NumIterations){ # START of loop
     o[[1]] = matrix(c(1, 0)) # 
     o[[2]] = matrix(c(1, 0)) # same observation for each tau!
     
-  }
+  } # End if Ni == 1
   
   # For each edge (hidden state) - STEP 7 
   for (tau in 1:Timepoints){
@@ -370,7 +373,7 @@ qs2
 # [1,] 0.98780474
 # [2,] 0.01219526
 
-xn
+
 
 
 ##################################
@@ -508,7 +511,6 @@ lines(xnplot[,4], col="yellow")
 #########################
 
 
-library(matlab) # for imagesc() 
 
 firepre= rbind(xn[,,1], xn[,,2])
 firepre
@@ -532,5 +534,4 @@ fireplot
 
 # FINALLY: Plot fire rate!
 
-imagesc(1-as.matrix(fireplot), col = grey.colors(256))
-
+matlab::imagesc(1-as.matrix(fireplot), col = grey.colors(256))

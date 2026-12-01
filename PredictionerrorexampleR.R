@@ -12,8 +12,9 @@
 # Following page 44.
 
 # Softmax function for matrices (!) from https://gist.github.com/bnicenboim/6fdf8f64a5840b74ae3b279e2a56dd07
-# This calculates a softmax of the columns of a matrix,
-# not the whole matrix. (Different function than in the "Pencil and Paper" script!)
+# This calculates a softmax of the ROWS of a matrix (apply(probs, 1, ...)
+# sums over each row), not the whole matrix. A vector is turned into a
+# 1 x n matrix, i.e. a single row, so for vectors this is the ordinary softmax. (Different function than in the "Pencil and Paper" script!)
 # The matlab script uses exp(x)/sum(exp(x)) and spm_softmax(x,k). 
 # This function I guess? https://github.com/spm/spm8/blob/master/spm_softmax.m 
 
@@ -73,9 +74,12 @@ sPItauplus1 = c(.5, .5)
 # Depolarisation term (initial value)
 vO = log(sPItau)
   
-# Normalize Bt2 vis softmax function. Does not need to be transposed 
-# different to the matlab code.  
-Bt2cross = softmax(Bt2)
+# Normalize Bt2 via softmax function. Matlab uses spm_softmax(B_t2'), i.e. a
+# softmax over the COLUMNS of the transposed matrix. Our softmax() works on
+# rows, and the column softmax of t(Bt2) equals t(row softmax of Bt2), so we
+# transpose the result. (Here the result happens to be symmetric, so
+# softmax(Bt2) alone gives the same numbers -- but not for other B matrices.)
+Bt2cross = t(softmax(Bt2))
 Bt2cross
 
 #           [,1]      [,2]
@@ -180,10 +184,10 @@ S2 = c(.1, .9)
 
 # Ambiguity 1
 x = diag(t(A)%*%log(A))
-amb1 = sum((x)*S1)
-amb1      # [1] -0.6557507
+amb1 = -sum((x)*S1) # minus sign: ambiguity = -diag(A'*ln(A))'*s (entropy is positive)
+amb1      # [1] 0.6557507
 
 # Ambiguity 2
 x = diag(t(A)%*%log(A))
-amb2 = sum((x)*S2)
-amb2      # [1] -0.5176633
+amb2 = -sum((x)*S2)
+amb2      # [1] 0.5176633

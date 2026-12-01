@@ -31,14 +31,10 @@
 obs        = c(1, 0)         # VECTOR
 
 # Our Prior:                 # MATRIX/VECTOR
-prior      = matrix(
-  c(.75,.25),
-  nrow = 2,
-  ncol = 1,
-  byrow = TRUE)
+prior      = matrix(c(.75,.25), nrow = 2, ncol = 1, byrow = TRUE)
 
-
-likelihood = matrix(         # MATRIX
+# Likelihood:                # MATRIX
+likelihood = matrix(         
   c(.8, .2, 
     .2, .8),           # the data elements 
   nrow=2,              # number of rows 
