@@ -4,6 +4,10 @@
 #--------------------------------#
 ##################################
 
+# Plotting:
+# install.packages("matlab")
+# DON'T load whole package, since it masks a bunch of base R functions need in othehr scripts... 
+
 # Supplementary Code for: A Tutorial on Active Inference 
 # Modelling and its Application to Empirical Data by Ryan Smith 
 # and Christopher J. Whyte. We also acknowledge Samuel Taylor for contributing 

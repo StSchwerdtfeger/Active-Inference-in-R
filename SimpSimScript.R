@@ -249,8 +249,7 @@ cross_vec <- function(x){
 #################
 
 # These functions replicate functions of the SPM12 toolbox, which the Matlab
-# script includes with permission ("To aid in understanding, some variable
-# names have been changed."). Copyright: Wellcome Trust Centre for
+# script includes with permission. Copyright: Wellcome Trust Centre for
 # Neuroimaging (now Wellcome Centre for Human Neuroimaging). Original authors:
 #   cell_md_dot (spm_dot), cross_vec (spm_cross), G_epistemic_value
 #   (spm_MDP_G), spm_betaln, spm_psi, spm_wnorm:   Karl Friston
