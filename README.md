@@ -40,7 +40,7 @@ AI helped a lot by sorting out the plotting routines (was very difficult, since 
 All scripts now use base R only (exception: optionally MessagepassingexampleR.R calls `matlab::imagesc()`, if given, for one plot without attaching the package). The results were checked against the Matlab originals with SPM12 functions.
 
 
-# Notes / fixes for theh R code/version:
+# Notes / fixes for the R code/version:
 - The functions in the R scripts (simulation engine, SPM helpers, plotting routines,
   parameter estimation) are often stripped-down versions of the Matlab/SPM originals: they
   contain only what the tutorial scripts and the paper use. This was very daunting to translate...
@@ -53,8 +53,7 @@ All scripts now use base R only (exception: optionally MessagepassingexampleR.R 
 - SimpSimScript.R: see the changelog at the top of the script (bug fixes, the updated
   forgetting rule, softmaxCOL kept as a commented relic imcl. B_norm2 that I was finally able to solve...).
 
-
-## Corrections and deliberate differences to the Matlab code:
+# Corrections and deliberate differences to the Matlab code:
 
 I am not sure about some of the details of the issues I found below. I stumbled across them myself during translation (due to some of them I got stuck and quit a few years ago) and so far I mostly checked the problems only myself and via AI analysis, not via confirmation of the original authors:
 
